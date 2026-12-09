@@ -1,0 +1,16 @@
+// Cloudflare setup. The Deploy to Cloudflare button (or `npx wrangler deploy`) creates the database for you.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "monito-monita",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "monito-monita" }
+  ]
+  // Optional: email everyone when the draw is done. Needs a domain you've turned on for
+  // Cloudflare Email Sending (see README). Then add these two settings:
+  // "send_email": [{ "name": "EMAIL" }],
+  // "vars": { "FROM_EMAIL": "party@yourdomain.com", "FROM_NAME": "Christmas Party" }
+}

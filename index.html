@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monito-Monita</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+<script>try{if(localStorage.getItem('partyTheme')==='light')document.documentElement.dataset.theme='light'}catch(_){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Dark by default, light when the visitor switches. */
+  --bg:#101019;--surface:#1C1C32;--ink:#EFF0FA;--ink-2:#C0C2DC;--muted:#8A8CAB;--gold:#26C9F2;--gold-soft:#16324A;
+  --pine:#26C9F2;--pine-soft:#173A4A;--line:#ffffff17;--line-strong:#ffffff2e;--danger:#FF8F80;--danger-soft:#43242A;--on-accent:#101019;
+  --glow:radial-gradient(60rem 36rem at 85% -10%,#26c9f21f,transparent 60%),radial-gradient(50rem 30rem at -10% 0%,#4246bb59,transparent 60%);
+  --display:"Young Serif",Georgia,serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--radius:6px;--radius-lg:10px;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="light"]{
+  --bg:#FBFBFE;--surface:#FFFFFF;--ink:#101019;--ink-2:#3B3D5C;--muted:#6B6D8C;--gold:#4246BB;--gold-soft:#ECEDFA;
+  --pine:#4246BB;--pine-soft:#E6F6FB;--line:#E3E4F0;--line-strong:#C8CAE2;--danger:#B42F27;--danger-soft:#FBE4E2;--on-accent:#FFFFFF;
+  --glow:radial-gradient(60rem 36rem at 85% -10%,#26c9f21f,transparent 60%),radial-gradient(50rem 30rem at -10% 0%,#4246bb1a,transparent 60%);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--glow),var(--bg);background-attachment:fixed;color:var(--ink);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,1.6rem + 2.8vw,3.4rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.3rem,1.2rem + .5vw,1.55rem);letter-spacing:-.01em;margin-bottom:.6rem}
+h3{font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:1.4rem 0 .5rem;color:var(--muted)}
+p{margin:.4rem 0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid var(--line)}
+.topbar a{display:block;line-height:0}
+.logo{height:40px;width:auto;display:block}
+.logo-light{display:none}
+:root[data-theme="light"] .logo-dark{display:none}
+:root[data-theme="light"] .logo-light{display:block}
+.tools{margin-left:auto}
+.tools{display:flex;gap:.5rem}
+.iconbtn{font:inherit;width:42px;height:42px;display:grid;place-items:center;border-radius:var(--radius);border:1px solid var(--line-strong);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);cursor:pointer;font-size:1.1rem;line-height:1}
+.iconbtn svg{width:20px;height:20px}
+.hero{display:flex;gap:1rem;align-items:center;margin:.5rem 0 1.5rem}
+.parol{width:96px;height:auto;flex:none;filter:drop-shadow(0 0 0 transparent);animation:glow 2.4s ease-out 1}
+@keyframes glow{0%{filter:drop-shadow(0 0 0 transparent);opacity:.4}60%{filter:drop-shadow(0 0 18px var(--gold));opacity:1}100%{filter:drop-shadow(0 0 6px var(--gold-soft))}}
+@media (prefers-reduced-motion:reduce){.parol{animation:none}}
+.sub{color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:inherit;font-weight:600;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:.45rem .95rem;cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.chip.in{background:var(--pine-soft);border-color:var(--pine);color:var(--ink)}
+.chip.in::after{content:" ✓";color:var(--pine)}
+.chip:disabled{cursor:default;opacity:.7}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.25rem;margin:1.25rem 0}
+.card.gift{border-color:var(--gold);background:linear-gradient(var(--gold),var(--gold)) top/100% 3px no-repeat,var(--surface)}
+label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--radius);padding:.6rem .75rem}
+textarea{min-height:6.5rem;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{font:inherit;font-weight:600;border:1px solid transparent;border-radius:var(--radius);padding:.6rem 1rem;cursor:pointer;background:var(--pine);color:var(--on-accent);transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);border:1px solid var(--line-strong)}
+.btn.danger{background:var(--danger);color:var(--on-accent)}
+.btn:disabled{opacity:.5;cursor:wait}
+.msg{padding:.7rem .9rem;border-radius:var(--radius);margin:.8rem 0;background:var(--gold-soft)}
+.msg.err{background:var(--danger-soft)}
+.big{font-family:var(--display);font-size:clamp(2rem,1.5rem + 3vw,3rem);font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:.3rem 0 .6rem}
+.wish{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:var(--radius);padding:.8rem;border:1px dashed var(--line)}
+.wish a{color:var(--gold);font-weight:600;text-underline-offset:2px}
+.wish:empty{display:none}
+.thumbs{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.thumbs:empty{display:none}
+.thumbs figure{position:relative;margin:0}
+.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.thumbs.big img{width:132px;height:132px;cursor:zoom-in}
+.thumbs button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;line-height:1;padding:0}
+.filebtn{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;margin:.4rem 0 0;position:relative}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.zoom{cursor:zoom-out}.zoom img{max-width:100%;max-height:85vh;border-radius:var(--radius-lg);display:block}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.98rem}
+td,th{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
+.log li{color:var(--muted);font-size:.92rem;margin:.2rem 0}
+.log ul{padding-left:1.1rem;margin:.3rem 0}
+.orgtoggle{margin-top:3rem;font-size:.8rem;opacity:.7;text-decoration:none}
+.orgtoggle:hover,.orgtoggle:focus-visible{opacity:1;text-decoration:underline}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:.5rem 0}
+.meter span{display:block;height:100%;background:var(--gold)}
+.hidden{display:none}
+select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--radius);padding:.6rem .75rem}
+select:focus{outline:3px solid var(--gold);outline-offset:2px}
+.step{display:flex;gap:.6rem;align-items:baseline;margin-top:1.1rem}
+.step b{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font-family:var(--display);font-weight:400}
+.step label{margin:0}
+.choices{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:1rem 0}
+.choice{font:inherit;text-align:left;background:var(--surface);color:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.1rem;cursor:pointer;transition:border-color .15s}
+.choice:hover{border-color:var(--gold)}
+.choice:disabled{opacity:.5;cursor:default}
+.choice strong{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem;color:var(--ink);margin-bottom:.2rem}
+
+
+.linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:.92rem;text-decoration:underline;cursor:pointer;padding:0}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+.overlay{position:fixed;inset:0;background:rgba(16,16,25,.75);display:grid;place-items:center;z-index:50;padding:16px;transition:opacity .4s}
+.overlay.out{opacity:0}
+.ov-card{background:var(--surface);border:1px solid var(--gold);border-radius:12px;padding:1.5rem 1.75rem;text-align:center;max-width:420px;width:100%}
+.shuffle{font-size:2.4rem;display:flex;gap:.45rem;justify-content:center;margin-bottom:.5rem}
+.shuffle span{display:inline-block;animation:hop .45s ease-in-out infinite alternate}
+.shuffle span:nth-child(2){animation-delay:.09s}.shuffle span:nth-child(3){animation-delay:.18s}.shuffle span:nth-child(4){animation-delay:.27s}.shuffle span:nth-child(5){animation-delay:.36s}
+.overlay.done .shuffle span{animation:none;transform:scale(1.15)}
+@keyframes hop{from{transform:translateY(0) rotate(-10deg)}to{transform:translateY(-16px) rotate(10deg)}}
+.giftbtn{font-size:4.5rem;line-height:1;background:none;border:0;cursor:pointer;display:block;margin:.6rem auto .2rem;padding:.3rem;border-radius:var(--radius-lg);animation:bob 1.6s ease-in-out infinite}
+.giftbtn:disabled{cursor:default}
+.giftbtn.shake{animation:shake .12s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shake{0%{transform:rotate(-12deg) scale(1.05)}50%{transform:rotate(12deg) scale(1.1)}100%{transform:rotate(-12deg) scale(1.05)}}
+.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.shuffle span,.giftbtn,.giftbtn.shake,.pop{animation:none}}
+
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a id="brand" class="hidden"></a>
+    <div class="tools">
+      <button class="iconbtn" data-act="sound" id="soundBtn" aria-label="Turn sound off">🔊</button>
+      <button class="iconbtn" data-act="theme" id="themeBtn" aria-label="Switch to light mode"></button>
+    </div>
+  </div>
+  <header class="hero">
+    <svg class="parol" viewBox="0 0 120 150" aria-hidden="true">
+      <path d="M60 6 74 44 114 45 82 69 94 108 60 85 26 108 38 69 6 45 46 44Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="60" cy="60" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M44 100c-4 16-10 26-18 40M60 92c0 18-2 32-6 48M76 100c4 16 10 26 18 40" fill="none" stroke="var(--pine)" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1><span id="ptitle">Monito-Monita</span> <span id="yr"></span></h1>
+      <p class="sub" id="psub"></p>
+</div>
+  </header>
+
+  <div id="notice"></div>
+  <section id="progress"></section>
+    <section id="panel"></section>
+  <section id="log" class="log"></section>
+  <section id="org">
+    <button class="linkbtn orgtoggle" data-act="toggle-org" id="orgBtn" aria-expanded="false">Organizer</button>
+    <div id="orgBody" class="hidden">
+      <div id="orgLive"></div>
+      <div id="orgForms"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+const S = { config:null, admin:null, draw:null, joined:[], poolSize:0, log:[], session:null, letter:null, letterSig:'', letterUpdated:false, revealed:false, santa:null,
+view:'home', orgOpen:false, adminKey:null, ready:false, deliveredAt:null, orgSig:'', A:null, orgNote:null };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = n => n.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// Wish lists are plain text. Show [label](https://…) and bare https:// addresses as links; everything else stays text.
+const LINK_RE = /\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]'])/g;
+function linkify(text){
+  let out = '', last = 0;
+  for (const m of String(text ?? '').matchAll(LINK_RE)){
+    out += esc(text.slice(last, m.index)); last = m.index + m[0].length;
+    const url = m[2] || m[3];
+    let label = m[1];
+    if (!label){ try { const u = new URL(url); label = u.hostname.replace(/^www\./, '') + (u.pathname.length > 1 ? '/…' : ''); } catch(_){ label = url; } }
+    out += `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(label)}</a>`;
+  }
+  return out + esc(String(text ?? '').slice(last));
+}
+// Pasting from Google Docs (or any web page) keeps its links, written as [text](link).
+function pasteWithLinks(e){
+  const html = e.clipboardData && e.clipboardData.getData('text/html');
+  if (!html || !/<a\s/i.test(html)) return;
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('a[href]').forEach(a => {
+    let href = a.getAttribute('href') || '';
+    try { const u = new URL(href); if (u.hostname === 'www.google.com' && u.pathname === '/url' && u.searchParams.get('q')) href = u.searchParams.get('q'); } catch(_){ return; }
+    if (!/^https?:\/\//i.test(href)) return;
+    const t = a.textContent.trim().replace(/[\[\]]/g, '');
+    a.replaceWith(t && t !== href ? `[${t}](${href})` : href);
+  });
+  doc.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+  doc.querySelectorAll('p,div,li,tr,h1,h2,h3').forEach(b => b.append('\n'));
+  const text = doc.body.textContent.replace(/\n{3,}/g, '\n\n').trim();
+  e.preventDefault();
+  const ta = e.target, a0 = ta.selectionStart, b0 = ta.selectionEnd;
+  ta.value = ta.value.slice(0, a0) + text + ta.value.slice(b0);
+  ta.selectionStart = ta.selectionEnd = a0 + text.length;
+  ta.dispatchEvent(new Event('input', { bubbles: true }));
+}
+/* ---------- wish list photos ---------- */
+// Photos are shrunk in the browser, then encrypted with a key that lives inside the person's own locked data.
+const MAX_IMGS = 3;
+const IMG_OK = u => typeof u === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
+async function shrinkImage(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('That file isn’t a photo this browser can open.')); i.src = url; });
+    let max = 720, q = .72, out = '';
+    for (let t = 0; t < 5; t++){
+      const sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * sc)); c.height = Math.max(1, Math.round(img.naturalHeight * sc));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      out = c.toDataURL('image/jpeg', q); if (out.length <= 140000) break; max = Math.round(max * .8); q = Math.max(.45, q - .08);
+    }
+    return out;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function sealImgs(keyB64, imgs){
+  const k = await crypto.subtle.importKey('raw', unb64(keyB64), 'AES-GCM', false, ['encrypt']), iv = rand(12);
+  return { iv: b64(iv), ct: b64(await crypto.subtle.encrypt({name:'AES-GCM', iv}, k, te.encode(JSON.stringify(imgs)))) };
+}
+async function openImgs(keyB64, blob){
+  const k = await crypto.subtle.importKey('raw', unb64(keyB64), 'AES-GCM', false, ['decrypt']);
+  const list = JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM', iv: unb64(blob.iv)}, k, unb64(blob.ct))));
+  return Array.isArray(list) ? list.filter(IMG_OK).slice(0, MAX_IMGS) : [];
+}
+// Save this person's photos (if any changed) and return the photo details to keep in their locked data.
+async function storeImages(m, imgs){
+  if (!imgs.length && !m.imgId) return {};
+  const imgId = m.imgId || randId(), imgKey = m.imgKey || b64(rand(32));
+  await api('saveImages', { entryId: m.entryId, entryToken: m.entryToken, imgId, blob: await sealImgs(imgKey, imgs) });
+  return { imgId, imgKey, imgVer: randId(), imgCount: imgs.length };
+}
+async function loadImages(ref){
+  if (!ref || !ref.imgId || !ref.imgKey) return [];
+  const { blob } = await api('getImages', { imgId: ref.imgId });
+  return blob ? openImgs(ref.imgKey, blob) : [];
+}
+const imgRef = m => m.imgId ? { imgId: m.imgId, imgKey: m.imgKey, imgVer: m.imgVer } : null;
+function renderThumbs(){
+  const box = $('wlImgs'); if (!box) return;
+  box.innerHTML = (S.wishImgs || []).map((u, i) => `<figure><img src="${esc(u)}" alt="Wish list photo ${i + 1}"><button data-act="rm-img" data-i="${i}" aria-label="Remove photo ${i + 1}">×</button></figure>`).join('');
+  const f = $('wlFileWrap'); if (f) f.classList.toggle('hidden', (S.wishImgs || []).length >= MAX_IMGS);
+}
+async function addImages(input){
+  const files = [...(input.files || [])]; input.value = '';
+  for (const f of files){
+    if ((S.wishImgs || []).length >= MAX_IMGS){ say('You can add up to ' + MAX_IMGS + ' photos.', true); break; }
+    try { S.wishImgs = [...(S.wishImgs || []), await shrinkImage(f)]; S.imgsDirty = true; renderThumbs(); } catch(e){ say(e.message, true); }
+  }
+  if (S.view === 'me' && S.imgsDirty) say('Tap “Save wish list” to keep your photos.');
+}
+function zoomImage(src){
+  if (!IMG_OK(src)) return;
+  const ov = document.createElement('div'); ov.className = 'overlay zoom'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Photo');
+  ov.innerHTML = `<img src="${esc(src)}" alt="Wish list photo">`; ov.addEventListener('click', () => ov.remove()); document.body.appendChild(ov);
+}
+const photoPicker = () => `<div class="thumbs" id="wlImgs"></div>
+<label class="btn ghost filebtn" id="wlFileWrap">📷 Add photos<input type="file" id="wlFile" accept="image/*" multiple aria-label="Add photos to your wish list"></label>
+<span class="hint">up to ${MAX_IMGS}</span>`;
+$('yr').textContent = new Date().getFullYear();
+
+async function api(action, body = {}, admin = false){
+  const headers = {'Content-Type':'application/json'};
+  if (admin) headers['x-admin-key'] = S.adminKey || '';
+  const r = await fetch('/api/store', { method:'POST', headers, body: JSON.stringify({ action, ...body }) });
+  const out = await r.json().catch(() => ({ error:'The server didn’t answer properly.' }));
+  if (!r.ok) throw new Error(out.error || 'Something went wrong.');
+  return out;
+}
+/* ---------- crypto ---------- */
+const te = new TextEncoder(), td = new TextDecoder();
+const b64 = buf => { const u = new Uint8Array(buf); let s=''; for (let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const rand = n => crypto.getRandomValues(new Uint8Array(n));
+const randId = () => Array.from(rand(12), x => x.toString(16).padStart(2,'0')).join('');
+async function passKey(pass, salt){
+  const base = await crypto.subtle.importKey('raw', te.encode(pass.trim()), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:310000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function lockWith(pass, obj){
+  const salt = rand(16), iv = rand(12), key = await passKey(pass, salt);
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, te.encode(JSON.stringify(obj)));
+  return { salt:b64(salt), iv:b64(iv), ct:b64(ct) };
+}
+async function unlockWith(pass, box){
+  const key = await passKey(pass, unb64(box.salt));
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(box.iv)}, key, unb64(box.ct));
+  return JSON.parse(td.decode(pt));
+}
+const RSA = {name:'RSA-OAEP', modulusLength:2048, publicExponent:new Uint8Array([1,0,1]), hash:'SHA-256'};
+async function newKeys(){
+  const kp = await crypto.subtle.generateKey(RSA, true, ['encrypt','decrypt']);
+  return { pub: b64(await crypto.subtle.exportKey('spki', kp.publicKey)), priv: b64(await crypto.subtle.exportKey('pkcs8', kp.privateKey)) };
+}
+const importPriv = p => crypto.subtle.importKey('pkcs8', unb64(p), {name:'RSA-OAEP', hash:'SHA-256'}, false, ['decrypt']);
+async function sealTo(pubB64, obj){
+  const pub = await crypto.subtle.importKey('spki', unb64(pubB64), {name:'RSA-OAEP', hash:'SHA-256'}, false, ['encrypt']);
+  const k = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, true, ['encrypt']);
+  const iv = rand(12);
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, k, te.encode(JSON.stringify(obj)));
+  const ek = await crypto.subtle.encrypt({name:'RSA-OAEP'}, pub, await crypto.subtle.exportKey('raw', k));
+  return { ek:b64(ek), iv:b64(iv), ct:b64(ct) };
+}
+async function openWith(privKey, sealed){
+  const raw = await crypto.subtle.decrypt({name:'RSA-OAEP'}, privKey, unb64(sealed.ek));
+  const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(sealed.iv)}, k, unb64(sealed.ct));
+  return JSON.parse(td.decode(pt));
+}
+
+
+
+/* ---------- sound and celebration ---------- */
+// Sounds are made in the browser (no files) and only play after someone taps something.
+const FX = (() => {
+let ctx = null, on = true;
+try { on = localStorage.getItem('mmSound') !== 'off'; } catch(_){}
+const ac = () => { if (!on) return null; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; } catch(_){ return null; } };
+function tone(f, t0, dur, type, vol){ const c = ac(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f;
+g.gain.setValueAtTime(0.0001, c.currentTime + t0); g.gain.linearRampToValueAtTime(vol, c.currentTime + t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
+o.connect(g); g.connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + 0.05); }
+function drumroll(sec){ const c = ac(); if (!c) return; const n = Math.floor(sec * 18);
+for (let i = 0; i < n; i++){ const b = c.createBuffer(1, Math.floor(c.sampleRate * 0.05), c.sampleRate), d = b.getChannelData(0);
+for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * (1 - k / d.length);
+const src = c.createBufferSource(), g = c.createGain(); src.buffer = b; g.gain.value = 0.04 + 0.16 * (i / n); src.connect(g); g.connect(c.destination); src.start(c.currentTime + i / 18); } }
+function chime(){ [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.12, 0.9, 'triangle', 0.12)); [1568, 2093].forEach((f, i) => tone(f, 0.5 + i * 0.1, 0.6, 'sine', 0.05)); }
+return { drumroll, chime, get on(){ return on; }, toggle(){ on = !on; try { localStorage.setItem('mmSound', on ? 'on' : 'off'); } catch(_){} return on; } };
+})();
+const calm = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function confetti(){
+if (calm()) return;
+const cv = document.createElement('canvas'); cv.className = 'confetti'; document.body.appendChild(cv);
+const dpr = window.devicePixelRatio || 1, W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr, g = cv.getContext('2d');
+const cols = ['#26C9F2','#4246BB','#2E8FDC','#14A9D4','#EFF0FA','#8A8CAB','#C0C2DC'];
+const ps = Array.from({length:150}, () => ({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .35, vx: (Math.random() - .5) * 15 * dpr, vy: (-Math.random() * 15 - 4) * dpr,
+r: (4 + Math.random() * 5) * dpr, c: cols[Math.random() * cols.length | 0], a: Math.random() * 6, s: (Math.random() - .5) * .3 }));
+let f = 0;
+(function step(){ g.clearRect(0, 0, W, H);
+for (const p of ps){ p.vy += .35 * dpr; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.a += p.s; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); g.restore(); }
+if (++f < 180) requestAnimationFrame(step); else cv.remove(); })();
+}
+function drawShow(){
+return new Promise(done => {
+const ov = document.createElement('div'); ov.className = 'overlay'; ov.setAttribute('role', 'status');
+ov.innerHTML = `<div class="ov-card"><div class="shuffle" aria-hidden="true"><span>🎁</span><span>🎄</span><span>🎁</span><span>⭐</span><span>🎁</span></div>
+<p class="big" id="ovTitle">Shuffling the names…</p><p class="sub">Nobody, including you, will see who picked whom.</p></div>`;
+document.body.appendChild(ov); FX.drumroll(2.2);
+setTimeout(() => { $('ovTitle').textContent = 'The draw is done!'; ov.classList.add('done'); FX.chime(); confetti();
+setTimeout(() => { ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 400); }, 1900); }, calm() ? 400 : 2300);
+});
+}
+function soundLabel(){ const b = $('soundBtn'); if (b){ b.textContent = FX.on ? '🔊' : '🔇'; b.setAttribute('aria-label', FX.on ? 'Turn sound off' : 'Turn sound on'); } }
+soundLabel();
+// Light/dark switch. Dark is the default; the choice is remembered on this device.
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+function themeLabel(){ const light = document.documentElement.dataset.theme === 'light', b = $('themeBtn'); b.innerHTML = light ? MOON : SUN; b.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode'); }
+function toggleTheme(){ const r = document.documentElement; if (r.dataset.theme === 'light') delete r.dataset.theme; else r.dataset.theme = 'light';
+try { localStorage.setItem('partyTheme', r.dataset.theme === 'light' ? 'light' : 'dark'); } catch(_){} themeLabel(); }
+themeLabel();
+// Optional branding: if the site has a brand.json (and logo.svg / logo-light.svg), show the logo in the top bar.
+fetch('brand.json').then(r => r.ok ? r.json() : null).then(b => {
+  if (!b || !b.name) return;
+  const a = $('brand'); a.setAttribute('aria-label', b.name);
+  if (b.link && /^https?:\/\//.test(b.link)) a.href = b.link;
+  a.innerHTML = `<img class="logo logo-dark" src="logo.svg" alt="${esc(b.name)}"><img class="logo logo-light" src="logo-light.svg" alt="">`;
+  a.querySelector('.logo-light').onerror = function(){ this.remove(); a.querySelector('.logo-dark').classList.remove('logo-dark'); };
+  a.querySelector('.logo-dark').onerror = () => a.classList.add('hidden');
+  a.classList.remove('hidden');
+}).catch(() => {});
+
+/* ---------- helpers ---------- */
+const names = () => (S.config && Array.isArray(S.config.names)) ? S.config.names : [];
+// Party settings, chosen by the organizer: the title, the wording, and whether people use code names.
+const title = () => (S.config && S.config.title) || 'Monito-Monita';
+const codes = () => !S.config || S.config.codenames !== false;
+const T = () => (S.config && S.config.words === 'english')
+  ? { pick:'giftee', sub: codes() ? 'Make a secret code name, tell us who you are, and find out who you’re giving a gift to when the draw happens.' : 'Tell us who you are, and find out who you’re giving a gift to when the draw happens.' }
+  : { pick:'nabunot', sub: codes() ? 'Make a secret code name, tell us who you are, and get your monito or monita when the draw happens.' : 'Tell us who you are, and get your monito or monita when the draw happens.' };
+function renderHeader(){ $('ptitle').textContent = title(); $('psub').textContent = T().sub; document.title = title(); }
+const isJoined = n => S.joined.includes(slug(n));
+const norm = s => String(s).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+const CODE_OK = /^[\p{Script=Latin}\p{N} .'\-]+$/u;
+function say(text, err){ const n = $('panelMsg'); if (n){ n.className = 'msg' + (err?' err':''); n.textContent = text; } }
+// Organizer messages are remembered, so they survive the screen redrawing after an action.
+function sayOrg(text, err){ S.orgNote = { text, err }; const n = $('orgMsg'); if (n){ n.className = 'msg' + (err?' err':''); n.textContent = text; } }
+async function busy(btn, fn){ if (btn) btn.disabled = true; try { await fn(); } finally { if (btn) btn.disabled = false; } }
+const fmt = t => new Date(t).toLocaleString(undefined, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+const options = (list, ph) => `<option value="">${esc(ph)}</option>` + list.map(n => `<option>${esc(n)}</option>`).join('');
+
+/* ---------- shared data ---------- */
+async function refresh(){
+  try {
+    const st = await api('state');
+Object.assign(S, { config:st.config, admin:st.admin, draw:st.draw, joined:st.joined, poolSize:st.poolSize, log:st.log, wishCount:st.wishCount || 0 });
+if (S.orgOpen && S.adminKey) S.A = await api('adminState', {}, true);
+    $('notice').innerHTML = '';
+    renderHeader();
+    // The home screen has no inputs, so redraw it whenever the settings, the draw or who has joined change.
+    const homeSig = JSON.stringify([S.config, !!S.draw, [...S.joined].sort()]);
+    if (!S.ready){ S.ready = true; S.homeSig = homeSig; renderPanel(); }
+    else if (S.view === 'home' && homeSig !== S.homeSig){ S.homeSig = homeSig; renderPanel(); }
+    else renderLive();
+// The database returns lists in any order, so sort before comparing; otherwise the forms redraw every few seconds.
+const sig = JSON.stringify([S.config, S.A && S.A.emails, S.A && S.A.starters, !!S.admin, S.draw && S.draw.at, [...S.joined].sort(), S.A && [...(S.A.recoverable || [])].sort(), S.A && S.A.delivered >= S.A.inDraw, S.A && S.A.revealed]);
+if (S.orgOpen && S.adminKey && sig !== S.orgSig){ S.orgSig = sig; renderOrgForms(); }
+    if (S.session){
+if (S.draw && S.deliveredAt !== S.draw.at) await deliverLetter(false);
+if (S.draw){ await fetchPick(); await fetchLetter(); if (S.draw.revealed) await fetchRealName(); }
+if (!S.draw && (S.letter || S.santa || S.pick)){ resetPick(); renderMeLive(); }
+if (S.draw && !S.draw.revealed && S.realName){ S.realName = null; S.nameShown = false; renderMeLive(); }
+}
+  } catch(e){ $('notice').innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
+}
+setInterval(() => { if (!document.hidden) refresh(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+
+/* ---------- live parts (no inputs) ---------- */
+function renderLive(){
+  if (!S.ready) return;
+  const total = names().length, joined = names().filter(isJoined).length;
+  $('progress').innerHTML = `<p><strong>${joined} of ${total}</strong> have joined${S.draw ? ', and the draw is done' : ''}.</p>
+<div class="meter" role="img" aria-label="${joined} of ${total} joined"><span style="width:${total? (joined/total*100):0}%"></span></div>
+<p><strong>${S.wishCount} of ${joined}</strong> have written a wish list.</p>
+<div class="meter" role="img" aria-label="${S.wishCount} of ${joined} have written a wish list"><span style="width:${joined ? (S.wishCount/joined*100) : 0}%"></span></div>`;
+if (S.view === 'me') renderMeLive();
+  $('log').innerHTML = S.log.length ? '<h3>Activity</h3><ul>' + S.log.map(l => `<li>${esc(fmt(l.at))}: ${esc(l.text)}</li>`).join('') + '</ul>' : '';
+  if (S.orgOpen && S.adminKey) renderOrgLive();
+}
+function resetPick(){ Object.assign(S, { pickImgs:[], pickImgVer:null, letter:null, letterSig:'', letterUpdated:false, revealed:false, santa:null, pick:null, pickSig:'', realName:null, nameShown:false, deliveredAt:null }); }
+function renderMeLive(){
+  const box = $('meLive'); if (!box || !S.session) return;
+  const s = S.session;
+  if (!S.draw){ box.innerHTML = codes()
+? `<p>Your code name is <strong>${esc(s.codename)}</strong>. Keep it to yourself. The draw hasn’t happened yet, so come back once everyone has joined.</p>`
+: '<p>You’re in! The draw hasn’t happened yet, so come back once everyone has joined.</p>'; return; }
+if (S.pick && S.pick.inDraw === false){ box.innerHTML = '<p class="msg">You joined after the draw, so you don’t have a pick yet. Ask the organizer to redo the draw.</p>'; return; }
+if (!S.pick || !S.pick.codename){ box.innerHTML = '<div class="card gift"><p class="big">The draw is done!</p><p>Getting your pick…</p></div>'; return; }
+if (!S.revealed){
+if (box.querySelector('[data-act="reveal"]')) return; // don't interrupt someone about to tap
+box.innerHTML = `<div class="card gift"><p class="big">Your ${T().pick} is ready!</p>
+<p>Make sure nobody is peeking, then tap the gift.</p>
+<button class="giftbtn" data-act="reveal" aria-label="Open the gift to see your ${T().pick}">🎁</button></div>`;
+return;
+}
+if (box.querySelector('[data-act="reveal-name"]:disabled')) return; // mid-animation
+const code = S.pick.codename;
+const wl = S.letter && S.letter.wishlist ? linkify(S.letter.wishlist) : (S.letter && S.letter.img ? '' : 'They haven’t written one yet.');
+let nameHtml;
+if (S.draw.revealed && S.realName){
+nameHtml = S.nameShown
+? `<div class="card gift${S.justNamed ? ' pop' : ''}"><p>${esc(code)} is</p><p class="big">${esc(S.realName)}</p></div>`
+: `<div class="card gift"><p class="big">Real names are out!</p><p>Tap to see who ${esc(code)} really is.</p>
+<button class="giftbtn" data-act="reveal-name" aria-label="See your ${T().pick}’s real name">🎁</button></div>`;
+} else nameHtml = codes() ? '<p class="hint">Their real name stays secret until the organizer reveals names on party day. Label your gift with their code name.</p>' : '';
+// With code names off, the entry's label is the person's real name.
+box.innerHTML = `<div class="card gift${S.justRevealed ? ' pop' : ''}"><p>${codes() ? `Your ${T().pick}’s code name is` : `Your ${T().pick} is`}</p><p class="big">${esc(code)}</p>
+${S.letterUpdated ? '<p class="msg">They just updated their wish list.</p>' : ''}
+<h3>Their wish list</h3><div class="wish">${wl}</div>
+${(S.pickImgs || []).length ? `<div class="thumbs big">${S.pickImgs.map((u, i) => `<img src="${esc(u)}" alt="Wish list photo ${i + 1}" data-act="zoom-img" data-i="${i}" tabindex="0" role="button">`).join('')}</div>` : ''}</div>${nameHtml}`;
+S.justRevealed = false; S.justNamed = false;
+}
+function reveal(btn){
+btn.disabled = true; btn.classList.add('shake'); FX.drumroll(1.4);
+setTimeout(() => { S.revealed = true; S.justRevealed = true; S.letterUpdated = false; renderMeLive(); FX.chime(); confetti(); }, calm() ? 200 : 1500);
+}
+function revealName(btn){
+btn.disabled = true; btn.classList.add('shake'); FX.drumroll(1.4);
+setTimeout(() => { S.nameShown = true; S.justNamed = true; btn.disabled = false; renderMeLive(); FX.chime(); confetti(); }, calm() ? 200 : 1500);
+}
+
+
+/* ---------- screens ---------- */
+function renderPanel(){
+  const p = $('panel');
+  if (S.view === 'home'){
+    const open = names().filter(n => !isJoined(n)).length;
+    p.innerHTML = `<div class="choices">
+      <button class="choice" data-act="go-join" ${S.draw||!open?'disabled':''}><strong>Join</strong>${codes() ? 'Make your code name and set a password.' : 'Choose your name and set a password.'}</button>
+      <button class="choice" data-act="go-unlock" ${!S.joined.length?'disabled':''}><strong>See my ${T().pick}</strong>Already joined? Sign in with your password.</button>
+    </div>${S.draw ? '<p class="sub">The draw is done, so joining is closed.</p>' : ''}`;
+  } else if (S.view === 'join'){
+    if (S.joinFresh !== false){ S.wishImgs = []; S.imgsDirty = false; } S.joinFresh = false;
+    const c = codes(), n0 = c ? 1 : 0;
+    p.innerHTML = `<div class="card"><h2>Join the ${esc(title())}</h2>
+      ${c ? `<p>Nobody else, the organizer included, will see which code name is yours.</p>
+      <div class="step"><b>1</b><label for="cn">Make up a code name <span class="hint">for example Apple or Tito Parol. Letters and numbers only, and not anyone’s real name.</span></label></div>
+      <input id="cn" maxlength="40" autocomplete="off">` : ''}
+      <div class="step"><b>${n0 + 1}</b><label for="nm">Who are you?</label></div>
+      <select id="nm">${options(names().filter(n => !isJoined(n)), 'Choose your name')}</select>
+      <div class="step"><b>${n0 + 2}</b><label for="sw">Set a password <span class="hint">at least 6 characters, you’ll use it to see your ${T().pick}</span></label></div>
+      <input id="sw" type="password" autocomplete="new-password">
+      <label for="sw2">Password again</label><input id="sw2" type="password" autocomplete="new-password">
+      <div class="step"><b>${n0 + 3}</b><label for="wl">Wish list <span class="hint">optional, you can change it later</span></label></div>
+      <p class="msg hidden" id="starterNote">We filled this in from the wish list you already shared. Change anything you like.</p>
+      <textarea id="wl" maxlength="4000"></textarea>
+      <p class="hint">Links work: paste a link, or copy your list from Google Docs and its links come along.</p>
+      <div class="wish" id="wlPreview" aria-live="polite"></div>
+      ${photoPicker()}
+      <p class="hint">Kids: a parent can do this for you.</p>
+      <div id="panelMsg"></div>
+      <div class="row"><button class="btn" data-act="join">Join</button><button class="btn ghost" data-act="home">Back</button></div></div>`;
+  } else if (S.view === 'unlock'){
+    p.innerHTML = `<div class="card"><h2>See my ${T().pick}</h2>
+      <label for="nm">Who are you?</label><select id="nm">${options(names().filter(isJoined), 'Choose your name')}</select>
+      <label for="sw">Password</label><input id="sw" type="password" autocomplete="current-password">
+      <div id="panelMsg"></div>
+      <div class="row"><button class="btn" data-act="unlock">Sign in</button><button class="btn ghost" data-act="home">Back</button></div>
+<p class="hint">Forgot it? Ask the organizer to reset your password.</p></div>`;
+} else if (S.view === 'me'){
+    const s = S.session;
+    p.innerHTML = `<div class="card"><h2>Hi, ${esc(s.name)}</h2><div id="meLive"></div>
+<label for="wl">Your wish list</label>
+<p class="msg${s.wishlist || s.imgId ? ' hidden' : ''}" id="wishNudge">You haven’t written a wish list yet. Add a few ideas so your Santa knows what you’d like.</p>
+<textarea id="wl" maxlength="4000">${esc(s.wishlist)}</textarea>
+<p class="hint">Links work: paste a link, or copy your list from Google Docs and its links come along.</p>
+<div class="wish" id="wlPreview" aria-live="polite">${/https?:\/\//.test(s.wishlist) ? linkify(s.wishlist) : ''}</div>
+${photoPicker()}
+<div id="panelMsg"></div>
+      <div class="row"><button class="btn" data-act="save-wish">Save wish list</button><button class="btn ghost" data-act="signout">Sign out</button></div></div>`;
+    renderMeLive();
+  }
+  renderThumbs();
+  renderLive();
+  const f = p.querySelector('input,select'); if (f && S.view !== 'me') f.focus();
+}
+
+/* ---------- participant actions ---------- */
+async function doJoin(btn){
+  const name = $('nm').value, sw = $('sw').value, sw2 = $('sw2').value, wl = $('wl').value.trim();
+  // With code names off, the server labels the entry with the real name, so use that here too.
+  const cn = codes() ? $('cn').value.trim().replace(/\s+/g, ' ') : name;
+  if (!S.admin) return say('The organizer hasn’t finished setup yet. Try again a little later.', true);
+  if (codes()){
+  if (cn.length < 2) return say('Make your code name at least 2 characters.', true);
+if (!CODE_OK.test(cn)) return say('Use only letters, numbers and spaces in your code name.', true);
+if (norm(cn).length < 2) return say('Make your code name at least 2 letters or numbers.', true);
+if (names().some(n => norm(n) === norm(cn) || n.split(/\s+/).some(w => norm(w) === norm(cn)))) return say('That’s one of the real names on the list. Pick a code name nobody can trace to a person.', true);
+  }
+  if (!name) return say('Choose your name from the list.', true);
+  if (sw.trim().length < 6) return say('Make your password at least 6 characters.', true);
+  if (sw !== sw2) return say('The two passwords don’t match.', true);
+  await busy(btn, async () => {
+    try {
+      say('Setting things up…');
+      const keys = await newKeys();
+      const entryId = randId(), token = randId(), entryToken = randId();
+      const sealedName = await sealTo(S.admin.pub, { name });
+      const imgs = S.wishImgs || [], hasWish = !!wl || imgs.length > 0;
+      let mine = { entryId, priv: keys.priv, codename: cn, wishlist: wl, token, entryToken };
+await api('join', { slug: slug(name), entryId, codename: cn, pub: keys.pub, sealedName, lock: await lockWith(sw, mine), token, entryToken, escrow: await sealTo(S.admin.pub, mine), hasWish });
+// Photos can only be saved once the sign-up exists, then the locked copies are updated to point at them.
+if (imgs.length){
+say('Saving your photos…');
+mine = { ...mine, ...(await storeImages(mine, imgs)) };
+await api('saveClaim', { slug: slug(name), token, lock: await lockWith(sw, mine), escrow: await sealTo(S.admin.pub, mine), ver: 0, hasWish });
+}
+S.joinFresh = true;
+await startSession({ name, ...mine }, sw, imgs);
+      refresh();
+    } catch(e){ say(e.message, true); }
+  });
+}
+async function doUnlock(btn){
+  const name = $('nm').value, sw = $('sw').value;
+  if (!name) return say('Choose your name from the list.', true);
+  await busy(btn, async () => {
+let claim;
+try { claim = await api('getClaim', { slug: slug(name) }); } catch(e){ return say(e.message, true); }
+say('Checking…');
+let data;
+try { data = await unlockWith(sw, claim.lock); }
+catch(e){ return say('That password doesn’t match. Try again, or ask the organizer to reset your password.', true); }
+await startSession({ name, ...data, ver: claim.ver || 0 }, sw); refresh();
+// Fill in anything older sign-ups are missing: the password backup, and whether they've written a wish list.
+if ((!claim.hasEscrow || claim.wish === null || claim.wish === undefined) && S.admin){
+try { await api('saveClaim', { slug: slug(name), token: data.token, lock: claim.lock, ver: claim.ver || 0, escrow: await sealTo(S.admin.pub, data), hasWish: !!(data.wishlist || '').trim() || !!data.imgCount }); } catch(_){}
+}
+});
+}
+async function startSession(d, secret, imgs){
+  S.session = { ...d, privB64: d.priv, priv: await importPriv(d.priv), secret, wishlist: d.wishlist || '' };
+S.wishImgs = imgs || []; S.imgsDirty = false;
+S.view = 'me'; resetPick();
+renderPanel();
+if (!imgs && d.imgId){ try { S.wishImgs = await loadImages(d); renderThumbs(); } catch(_){} }
+}
+async function fetchPick(){
+const s = S.session; if (!s) return;
+try { const p = await api('myPick', { entryId: s.entryId, entryToken: s.entryToken }); const sig = JSON.stringify(p); if (sig !== S.pickSig){ S.pickSig = sig; S.pick = p; renderMeLive(); } } catch(e){}
+}
+async function fetchRealName(){
+const s = S.session; if (!s || S.realName) return;
+try { const { sealed } = await api('getNameLetter', { entryId: s.entryId, entryToken: s.entryToken }); if (sealed){ S.realName = (await openWith(s.priv, sealed)).name; renderMeLive(); } } catch(e){}
+}
+async function fetchLetter(){
+  const s = S.session; if (!s) return;
+try {
+const { sealed } = await api('getLetter', { entryId: s.entryId });
+const sig = sealed ? JSON.stringify(sealed) : '';
+if (sig === S.letterSig) return;
+const before = S.letter;
+S.letter = sealed ? await openWith(s.priv, sealed) : null; S.letterSig = sig;
+if (before && S.letter && (before.wishlist !== S.letter.wishlist || (before.img || {}).imgVer !== (S.letter.img || {}).imgVer)) S.letterUpdated = true;
+const ref = S.letter && S.letter.img;
+if (!ref){ S.pickImgs = []; S.pickImgVer = null; }
+else if (ref.imgVer !== S.pickImgVer){ try { S.pickImgs = await loadImages(ref); S.pickImgVer = ref.imgVer; } catch(_){} }
+renderMeLive();
+} catch(e){}
+}
+async function deliverLetter(update){
+const s = S.session; if (!s || !S.draw) return;
+  try {
+    S.santa = await api('santaKey', { entryId: s.entryId, entryToken: s.entryToken });
+    if (S.santa.inDraw){
+const sealed = await sealTo(S.santa.pub, { wishlist: s.wishlist, img: imgRef(s) }); // wish list and photos only; the real name waits for the organizer's reveal
+await api('sendLetter', { fromEntryId: s.entryId, entryToken: s.entryToken, sealed, update: !!update });
+}
+    S.deliveredAt = S.draw.at; renderMeLive();
+  } catch(e){}
+}
+async function saveWish(btn){
+  const s = S.session; const wl = $('wl').value.trim();
+  await busy(btn, async () => {
+    try {
+const imgs = S.wishImgs || [], photosChanged = !!S.imgsDirty;
+let mine = { entryId:s.entryId, priv:s.privB64, codename:s.codename, wishlist:wl, token:s.token, entryToken:s.entryToken, ...(imgRef(s) || {}), imgCount: s.imgCount };
+if (photosChanged) mine = { ...mine, ...(await storeImages(mine, imgs)) };
+const lock = await lockWith(s.secret, mine);
+const escrow = S.admin ? await sealTo(S.admin.pub, mine) : undefined;
+await api('saveClaim', { slug: slug(s.name), token: s.token, lock, escrow, ver: s.ver || 0, hasWish: !!wl || imgs.length > 0 });
+const changed = s.wishlist !== wl || photosChanged, already = !!(S.draw && S.deliveredAt === S.draw.at);
+Object.assign(s, { imgId: mine.imgId, imgKey: mine.imgKey, imgVer: mine.imgVer, imgCount: mine.imgCount }); S.imgsDirty = false;
+s.wishlist = wl; S.deliveredAt = null; await deliverLetter(changed && already);
+$('wishNudge').classList.toggle('hidden', !!wl || imgs.length > 0);
+say('Wish list saved.');
+    } catch(e){ say('Couldn’t save your wish list: ' + e.message, true); }
+  });
+}
+
+/* ---------- organizer ---------- */
+// The organizer screen never shows code names or pairs on its own. Look-ups ask the server one question at a time,
+// and the server writes each one to the organizer log.
+function renderOrgLive(){
+  const box = $('orgLive'); if (!box || !S.A) return;
+  const waiting = names().filter(n => !isJoined(n));
+  let html = `<div class="card"><h2>Status</h2><p>${names().length - waiting.length} of ${names().length} joined.</p>`;
+  if (waiting.length) html += `<p class="sub">Still waiting on ${esc(waiting.join(', '))}.</p>`;
+const joined = names().filter(isJoined), w = S.A.wishes || {};
+const noWish = joined.filter(n => w[slug(n)] === false), unknown = joined.filter(n => w[slug(n)] !== true && w[slug(n)] !== false);
+html += `<h3>Wish lists</h3><p><strong>${joined.length - noWish.length - unknown.length} of ${joined.length}</strong> have written one.</p>`;
+if (noWish.length) html += `<p>Still to write one: ${esc(noWish.join(', '))}.</p>`;
+if (unknown.length) html += `<p class="sub">Not counted yet: ${esc(unknown.join(', '))}. Enter your passphrase under “Count wish lists” below to fill this in.</p>`;
+if (S.A.drawn){
+const total = S.A.inDraw || 0, got = S.A.delivered || 0;
+html += `<h3>Picks</h3><p><strong>${got} of ${total}</strong> picks delivered.${got < total ? ' Each person only sees their ${T().pick} once that ${T().pick} opens the app after the draw, so remind everyone to open it and sign in once.' : ''}</p>`;
+}
+const ol = S.A.orglog || [];
+html += `<h3>Organizer log</h3><p class="hint">Only you see this.</p>` + (ol.length ? '<div class="log"><ul>' + ol.map(l => `<li>${esc(fmt(l.at))}: ${esc(l.text)}</li>`).join('') + '</ul></div>' : '<p class="sub">Nothing yet.</p>');
+box.innerHTML = html + '</div>';
+}
+function renderOrgForms(){
+// Keep whatever the organizer is typing if the forms ever need to redraw.
+const keep = {}, act = document.activeElement, focusId = act && act.id, sel = act && typeof act.selectionStart === 'number' ? [act.selectionStart, act.selectionEnd] : null;
+document.querySelectorAll('#orgForms input, #orgForms select, #orgForms textarea').forEach(el => { if (el.id && (el.tagName !== 'TEXTAREA' || el.id === focusId)) keep[el.id] = el.value; });
+renderOrgFormsInner();
+for (const [id, v] of Object.entries(keep)){ const el = $(id); if (!el || !v) continue; if (el.tagName === 'SELECT' && ![...el.options].some(o => o.value === v || o.text === v)) continue; el.value = v; }
+if (focusId && $(focusId)){ const el = $(focusId); el.focus(); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch(_){} }
+if (S.orgNote && $('orgMsg')) sayOrg(S.orgNote.text, S.orgNote.err);
+lkSync();
+}
+function renderOrgFormsInner(){
+const box = $('orgForms'); if (!box) return;
+  if (!S.adminKey){
+    $('orgLive').innerHTML = '';
+    box.innerHTML = `<div class="card"><h2>Organizer sign-in</h2>
+      <label for="ak">Organizer key <span class="hint">the ADMIN_KEY you set when putting the site online</span></label><input id="ak" type="password" autocomplete="current-password">
+      <div id="orgMsg"></div><div class="row"><button class="btn" data-act="org-signin">Sign in</button></div></div>`;
+    return;
+  }
+  if (!S.admin){
+    box.innerHTML = `<div class="card"><h2>Set an organizer passphrase</h2>
+      <p>It locks the backup copies of everyone’s sign-up${codes() ? ' and the real names behind the code names' : ''}. You’ll only need it to reset someone or, in an emergency, see everything. If you lose it, nobody can recover it. Make it different from your organizer key.</p>
+      <label for="ap1">Passphrase</label><input id="ap1" type="password" autocomplete="new-password">
+      <label for="ap2">Passphrase again</label><input id="ap2" type="password" autocomplete="new-password">
+      <div id="orgMsg"></div><div class="row"><button class="btn" data-act="setup">Save passphrase</button></div></div>`;
+    return;
+  }
+  const joined = names().filter(isJoined);
+const notReady = joined.filter(n => !(S.A && (S.A.recoverable || []).includes(slug(n))));
+box.innerHTML = `<div id="orgMsg"></div>
+  <div class="card"><h2>Draw</h2>
+${S.draw ? `<p>Drawn ${esc(fmt(S.draw.at))}.</p>
+${(S.A && S.A.delivered < S.A.inDraw) ? `<p>Some picks are still waiting. Send them now so everyone sees their pick as soon as they sign in.</p>
+<label for="sp">Organizer passphrase</label><input id="sp" type="password" autocomplete="current-password">
+<div class="row"><button class="btn" data-act="send-picks">Send everyone their pick now</button></div>` : '<p>Everyone’s pick is ready for them.</p>'}
+${S.A && S.A.canEmail ? `<h3>Email</h3><p>Everyone with an email on the Names list was emailed when you ran the draw. Their email only says the draw is done, not who they picked.</p>
+<div class="row"><button class="btn ghost" data-act="email-draw">Email everyone again</button></div><div id="emOut"></div>` : ''}
+${!codes() ? '' : `<h3>Party day</h3>
+${S.A && S.A.revealed ? `<p><strong>Real names are revealed.</strong> Everyone can see who their code name really is.</p>
+<div class="row"><button class="btn ghost" data-act="hide-names">Hide real names again</button></div>`
+: `<p>Until you reveal them, Santas only see their ${T().pick}’s code name and wish list. When it’s time, reveal real names for everyone.</p>
+<label for="rvp">Organizer passphrase</label><input id="rvp" type="password" autocomplete="current-password">
+<div class="row"><button class="btn" data-act="reveal-names">Reveal real names to everyone</button></div>`}`}
+<h3>Undo</h3>
+<p class="hint">Undoing clears everyone’s picks so you can draw again.</p>
+<div class="row"><button class="btn danger" data-act="undraw">Undo the draw</button></div>`
+: `<p>Everyone who has joined goes into one draw. Nobody can pick themselves, and nobody, including you, sees the pairs. Your passphrase lets the app hand each person their pick, so it’s ready the moment they sign in.</p>
+<label for="dp">Organizer passphrase</label><input id="dp" type="password" autocomplete="current-password">
+<div class="row"><button class="btn" data-act="draw">Run the draw</button></div>`}
+</div>
+<div class="card"><h2>Count wish lists</h2>
+<p>Reads the saved wish lists (with your passphrase) so the tracker is accurate. Nobody has to sign in again. This also happens automatically when you run the draw.</p>
+<label for="wsp">Organizer passphrase</label><input id="wsp" type="password" autocomplete="current-password">
+<div class="row"><button class="btn" data-act="sync-wishes">Count wish lists</button></div>
+</div>
+<div class="card"><h2>Party settings</h2>
+<label for="stT">Party name</label><input id="stT" maxlength="60" value="${esc(title())}">
+<label for="stW">Wording</label><select id="stW"><option value="filipino" ${S.config && S.config.words === 'english' ? '' : 'selected'}>Filipino (monito-monita, nabunot)</option><option value="english" ${S.config && S.config.words === 'english' ? 'selected' : ''}>English (Secret Santa, giftee)</option></select>
+<label for="stC">Code names</label><select id="stC" ${S.poolSize ? 'disabled' : ''}><option value="on" ${codes() ? 'selected' : ''}>On: people pick a secret code name, and nobody sees real names until party day</option><option value="off" ${codes() ? '' : 'selected'}>Off: people join with their real name, and their Santa sees it right away</option></select>
+${S.poolSize ? '<p class="hint">People have already joined, so code names can’t be switched now. Start a new round to change it.</p>' : '<p class="hint">Choose this before anyone joins. It can’t be changed once people have joined.</p>'}
+<div class="row"><button class="btn" data-act="save-settings">Save settings</button></div>
+</div>
+  <div class="card"><h2>Names</h2>
+    ${S.draw ? '<p class="sub">Undo the draw to edit names.</p>' : ''}
+    <label for="nl">One name per line <span class="hint">${S.A && S.A.canEmail ? 'add a comma and an email to email them when the draw is done, for example “Jen, jen@example.com”. Only you see the emails.' : ''}</span></label><textarea id="nl" style="min-height:12rem" ${S.draw?'disabled':''}>${esc(names().map(n => { const e = S.A && S.A.emails && S.A.emails[slug(n)]; return e ? n + ', ' + e : n; }).join('\n'))}</textarea>
+    ${S.draw ? '' : '<div class="row"><button class="btn" data-act="save-names">Save names</button></div>'}
+  </div>
+<div class="card"><h2>Starter wish lists</h2>
+<p>Already have wish lists somewhere, like a planning doc? Paste them here and each person’s wish list box is filled in when they join. They can change anything before joining.</p>
+<p class="hint">Write each person’s name on its own line starting with ##, then their wish list below it. Links can be pasted as-is or as [text](link). These stay unencrypted until that person joins, then they’re deleted, so only use lists that are already shared.</p>
+<label for="stl">Starter wish lists</label><textarea id="stl" style="min-height:12rem" placeholder="## Jen&#10;Blue scarf, [this book](https://example.com)&#10;&#10;## Ben&#10;Socks">${esc(names().filter(n => S.A && S.A.starters && S.A.starters[slug(n)]).map(n => '## ' + n + '\n' + S.A.starters[slug(n)]).join('\n\n'))}</textarea>
+${joined.length ? `<p class="hint">Already joined, so they don’t get a starter: ${esc(joined.join(', '))}.</p>` : ''}
+<div class="row"><button class="btn" data-act="save-starters">Save starter wish lists</button></div>
+</div>
+  <div class="card"><h2>Reset someone’s sign-up</h2>
+<p>For someone who is backing out. It removes their sign-up${codes() ? ' and code name' : ''} so they can join again. Only works before the draw. If they just forgot their password, use “Reset someone’s password” instead.</p>
+<label for="rn">Person</label><select id="rn">${options(joined, joined.length ? 'Choose a name' : 'Nobody has joined yet')}</select>
+    <label for="rp">Organizer passphrase</label><input id="rp" type="password" autocomplete="current-password">
+    <div class="row"><button class="btn" data-act="reset" ${S.draw||!joined.length?'disabled':''}>Reset sign-up</button></div>
+  </div>
+<div class="card"><h2>Look up one thing</h2>
+<p>Choose exactly what you need, so you only see that one answer. Each look-up is written to your organizer log.</p>
+<label for="lkWhat">What do you need?</label><select id="lkWhat">
+${codes() ? `<option value="code2name">Who is behind a code name</option>
+<option value="name2code">A person’s code name</option>
+<option value="pickCode">Who a person picked, shown as a code name</option>
+<option value="pickName">Who a person picked, shown as a real name</option>` : '<option value="pickName">Who a person picked</option>'}</select>
+<div id="lkByRow"><label for="lkBy">Find them by</label><select id="lkBy"><option value="name">Their real name</option><option value="code">Their code name</option></select></div>
+<div id="lkNameRow"><label for="lkName">Person</label><select id="lkName">${options(joined, joined.length ? 'Choose a person' : 'Nobody has joined yet')}</select></div>
+<div id="lkCodeRow"><label for="lkCode">Code name <span class="hint">type the one you were told</span></label><input id="lkCode" autocomplete="off"></div>
+<label for="lkp">Organizer passphrase</label><input id="lkp" type="password" autocomplete="current-password">
+<div class="row"><button class="btn" data-act="lookup">Look up</button></div>
+<div id="lookupOut"></div>
+</div>
+<div class="card"><h2>Reset someone’s password</h2>
+<p>Works before or after the draw, and keeps their code name and pick. Type the new password they want, or leave it blank and the app will make one for you to send them.</p>
+<label for="pwn">Person</label><select id="pwn">${options(joined, joined.length ? 'Choose a name' : 'Nobody has joined yet')}</select>
+<label for="pwv">New password <span class="hint">optional, at least 6 characters</span></label><input id="pwv" autocomplete="off">
+<label for="pwp">Organizer passphrase</label><input id="pwp" type="password" autocomplete="current-password">
+<div class="row"><button class="btn" data-act="pw-reset" ${!joined.length?'disabled':''}>Reset password</button></div>
+${notReady.length ? `<p class="hint">Not ready yet for ${esc(notReady.join(', '))}: they joined before this was added, so they need to sign in once first.</p>` : ''}
+<div id="pwOut"></div>
+</div>
+<div class="card"><h2>Check a password</h2>
+<p>Tells you only whether a password works. It doesn’t sign anyone in or show anything about them.</p>
+<label for="pcn">Person</label><select id="pcn">${options(joined, joined.length ? 'Choose a name' : 'Nobody has joined yet')}</select>
+<label for="pcp">Password to check</label><input id="pcp" type="password" autocomplete="off">
+<div class="row"><button class="btn" data-act="check-pw" ${!joined.length?'disabled':''}>Check</button></div>
+<div id="pcOut"></div>
+</div>
+<div class="card"><h2>Emergency: see everything</h2>
+<p>Shows every ${codes() ? 'real name, code name' : 'name'} and pick, including who picked you. Use “Look up one thing” instead if you can.</p>
+<label for="up">Organizer passphrase</label><input id="up" type="password" autocomplete="current-password">
+    <label for="uc">Type SHOW NAMES to confirm</label><input id="uc" autocomplete="off">
+    <div class="row"><button class="btn danger" data-act="unmask">Show everything</button></div>
+    <div id="unmaskOut"></div>
+  </div>
+  <div class="card"><h2>Start next year</h2>
+    <p>Clears this year’s sign-ups, ${codes() ? 'code names, ' : ''}picks and activity. Names, emails, settings and your passphrase stay.</p>
+    <div class="row"><button class="btn ghost" data-act="new-season">Start a new ${esc(title())}</button></div>
+</div>`;
+}
+// Show only the inputs that the chosen look-up needs.
+function lkSync(){
+const what = $('lkWhat'); if (!what) return;
+const pick = what.value === 'pickCode' || what.value === 'pickName';
+const by = what.value === 'code2name' ? 'code' : what.value === 'name2code' ? 'name' : codes() ? $('lkBy').value : 'name';
+$('lkByRow').classList.toggle('hidden', !pick || !codes());
+$('lkNameRow').classList.toggle('hidden', by !== 'name');
+$('lkCodeRow').classList.toggle('hidden', by !== 'code');
+$('lookupOut').innerHTML = '';
+}
+// Seal each nabunot's wish list to their Santa's key, so it's there the moment the Santa signs in. No names are sent.
+// This browser gets anonymous Santa keys, so it never learns who has whom.
+async function sendPicks(priv){
+const { keys } = await api('deliveryKeys', {}, true);
+const { escrows } = await api('allEscrows', {}, true);
+const wish = {}, has = {};
+for (const [sl, box] of Object.entries(escrows)){ try { const d = await openWith(priv, box); wish[d.entryId] = d; has[sl] = !!(d.wishlist || '').trim() || !!d.imgCount; } catch(_){} }
+try { await api('setWishes', { wishes: has }, true); } catch(_){}
+const letters = [];
+for (const k of keys){ const d = wish[k.entryId] || {}; letters.push({ entryId: k.entryId, sealed: await sealTo(k.pub, { wishlist: d.wishlist || '', img: imgRef(d) }) }); }
+return (await api('deliverAll', { letters }, true)).sent;
+}
+// Count wish lists from the backup copies (needs the passphrase, since only it opens them).
+async function syncWishes(priv){
+const { escrows } = await api('allEscrows', {}, true);
+const has = {};
+for (const [sl, box] of Object.entries(escrows)){ try { const d = await openWith(priv, box); has[sl] = !!(d.wishlist || '').trim() || !!d.imgCount; } catch(_){} }
+return (await api('setWishes', { wishes: has }, true)).updated;
+}
+// Party day: seal each real name to that person's Santa.
+async function sendNames(priv){
+S.A = await api('adminState', {}, true);
+const { keys } = await api('deliveryKeys', {}, true);
+const real = await decodeAll(priv);
+const letters = [];
+for (const k of keys){ const n = real[k.entryId]; if (n && n !== '(unreadable)') letters.push({ entryId: k.entryId, sealed: await sealTo(k.pub, { name: n }) }); }
+return (await api('revealNames', { letters }, true)).sent;
+}
+async function adminPriv(pass){ const d = await unlockWith(pass, S.A.lock); return importPriv(d.priv); }
+async function decodeAll(priv){
+  const out = {};
+for (const [id, e] of Object.entries(S.A.entries || {})){ try { out[id] = (await openWith(priv, e.sealedName)).name; } catch(_){ out[id] = '(unreadable)'; } }
+return out;
+}
+async function orgAction(act, btn){
+S.orgNote = null;
+
+  const run = fn => busy(btn, async () => { try { await fn(); await refresh(); } catch(e){ sayOrg(e.message, true); } });
+  if (act === 'org-signin'){
+    S.adminKey = $('ak').value.trim();
+    return busy(btn, async () => {
+      try { S.A = await api('adminState', {}, true); try { sessionStorage.setItem('mmAdmin', S.adminKey); } catch(_){} S.orgSig=''; renderOrgForms(); renderOrgLive(); }
+      catch(e){ S.adminKey = null; sayOrg(e.message, true); }
+    });
+  }
+  if (act === 'setup'){
+    const a = $('ap1').value, b = $('ap2').value;
+    if (a.trim().length < 8) return sayOrg('Use at least 8 characters.', true);
+    if (a !== b) return sayOrg('The passphrases don’t match.', true);
+    return run(async () => { const k = await newKeys(); await api('setupAdmin', { pub:k.pub, lock: await lockWith(a, { priv:k.priv }) }, true); });
+  }
+  if (act === 'save-names'){
+    // Each line is a name, optionally followed by a comma and an email.
+    const list = [], emails = {};
+    for (const line of $('nl').value.split('\n')){
+      const m = line.trim().match(/^(.*?)\s*[,;]\s*(\S+@\S+)$/) || line.trim().match(/^(.*?)\s*<(\S+@\S+)>$/);
+      const n = (m ? m[1] : line).trim(); if (!n) continue;
+      list.push(n); if (m) emails[n] = m[2];
+    }
+    return run(async () => { await api('saveConfig', { config: { names: list, emails } }, true); sayOrg('Names saved.'); });
+  }
+  if (act === 'save-starters'){
+    const starters = {}; let cur = null;
+    for (const line of $('stl').value.split('\n')){
+      const m = line.match(/^\s*##\s*(.+?)\s*$/);
+      if (m){ cur = m[1]; starters[cur] = ''; continue; }
+      if (cur) starters[cur] += (starters[cur] ? '\n' : '') + line;
+    }
+    if (!Object.keys(starters).length && $('stl').value.trim()) return sayOrg('Start each person with a line like “## Jen”.', true);
+    return run(async () => { const r = await api('saveStarters', { starters }, true); sayOrg('Saved ' + r.saved + ' starter wish list' + (r.saved === 1 ? '.' : 's.')); });
+  }
+  if (act === 'save-settings'){
+    return run(async () => { await api('saveSettings', { title: $('stT').value, words: $('stW').value, codenames: $('stC').value === 'on' }, true); sayOrg('Settings saved.'); });
+  }
+  if (act === 'email-draw'){
+    if (!confirm('Email everyone again that the draw is done?')) return;
+    return run(async () => {
+      const r = await api('emailDraw', {}, true);
+      sayOrg('Emailed ' + r.sent + (r.sent === 1 ? ' person.' : ' people.') + (r.failed.length ? ' Couldn’t email ' + r.failed.join(', ') + '.' : '') + (r.noEmail.length ? ' No email on file for ' + r.noEmail.join(', ') + '.' : ''), !!r.failed.length);
+    });
+  }
+  if (act === 'draw'){
+    const waiting = names().filter(n => !isJoined(n)).length;
+if (!$('dp').value) return sayOrg('Enter your organizer passphrase so everyone’s pick is ready when they sign in.', true);
+if (waiting && !confirm(waiting + ' people haven’t joined. They won’t be in the draw. Draw anyway?')) return;
+return run(async () => {
+let priv; try { priv = await adminPriv($('dp').value); } catch(e){ return sayOrg('Wrong organizer passphrase. The draw didn’t run.', true); }
+S.A = await api('adminState', {}, true);
+const dr = await api('draw', {}, true);
+let note = dr.emailing ? 'The draw is done. Everyone with an email on the list is getting one now.' : 'The draw is done. Tell everyone to sign in and tap their gift.';
+const show = drawShow();
+try { await sendPicks(priv); } catch(e){ note = 'The draw is done, but sending the picks hit a problem (' + e.message + '). Use “Send everyone their pick now”.'; }
+await show; sayOrg(note, /problem/.test(note));
+});
+}
+if (act === 'check-pw'){
+const name = $('pcn').value, pw = $('pcp').value;
+if (!name) return sayOrg('Choose whose password to check.', true);
+if (!pw) return sayOrg('Type the password to check.', true);
+return busy(btn, async () => {
+let lock; try { lock = (await api('getClaim', { slug: slug(name) })).lock; } catch(e){ return sayOrg(e.message, true); }
+let works = true; try { await unlockWith(pw, lock); } catch(_){ works = false; } // the unlocked data is thrown away, never shown
+$('pcOut').innerHTML = works ? `<p class="msg">This password works for ${esc(name)}.</p>` : `<p class="msg err">This password doesn’t work for ${esc(name)}.</p>`;
+$('pcp').value = '';
+});
+}
+if (act === 'sync-wishes'){
+return run(async () => {
+let priv; try { priv = await adminPriv($('wsp').value); } catch(e){ return sayOrg('Wrong organizer passphrase.', true); }
+await syncWishes(priv); sayOrg('Wish list count updated.');
+});
+}
+if (act === 'reveal-names'){
+if (!confirm('Reveal real names to everyone now? Each person will see who their code name really is.')) return;
+return run(async () => {
+let priv; try { priv = await adminPriv($('rvp').value); } catch(e){ return sayOrg('Wrong organizer passphrase.', true); }
+await sendNames(priv); confetti(); FX.chime(); sayOrg('Real names are revealed. Everyone can open the app to see who their code name is.');
+});
+}
+if (act === 'hide-names'){
+if (!confirm('Hide real names again?')) return;
+return run(async () => { await api('hideNames', {}, true); sayOrg('Real names are hidden again.'); });
+}
+if (act === 'send-picks'){
+return run(async () => {
+let priv; try { priv = await adminPriv($('sp').value); } catch(e){ return sayOrg('Wrong organizer passphrase.', true); }
+const n = await sendPicks(priv);
+confetti(); FX.chime();
+sayOrg(n ? 'Done. Everyone’s pick and wish list are ready the moment they sign in.' : 'Everyone already had their pick.');
+});
+}
+  if (act === 'undraw'){
+    if (!confirm('Undo the draw? Everyone’s picks are cleared.')) return;
+    return run(() => api('undraw', {}, true));
+  }
+  if (act === 'reset'){
+    const name = $('rn').value; if (!name) return;
+    return run(async () => {
+      let priv; try { priv = await adminPriv($('rp').value); } catch(e){ return sayOrg('Wrong organizer passphrase.', true); }
+      const real = await decodeAll(priv);
+      const entryId = Object.keys(real).find(id => real[id] === name);
+      await api('reset', { slug: slug(name), entryId }, true);
+      sayOrg(name + ' can join again now.');
+    });
+  }
+if (act === 'lookup'){
+const what = $('lkWhat').value, by = what === 'code2name' ? 'code' : what === 'name2code' ? 'name' : codes() ? $('lkBy').value : 'name';
+const person = $('lkName').value, code = $('lkCode').value.trim();
+if (by === 'name' && !person) return sayOrg('Choose a person to look up.', true);
+if (by === 'code' && !code) return sayOrg('Type the code name to look up.', true);
+return busy(btn, async () => {
+let priv; try { priv = await adminPriv($('lkp').value); } catch(e){ return sayOrg('Wrong organizer passphrase.', true); }
+try {
+const body = { want: what };
+if (by === 'code') body.codename = code;
+else { const real = await decodeAll(priv); body.entryId = Object.keys(real).find(id => real[id] === person); if (!body.entryId) return sayOrg('Couldn’t find them. They may have been reset.', true); }
+const r = await api('lookup', body, true);
+const label = by === 'code' ? (r.asked || code) : person;
+let answer;
+if (r.noDraw) answer = 'No draw yet, so nobody has picked anyone.';
+else if (what === 'code2name') answer = `<strong>${esc(label)}</strong> is <strong>${esc((await openWith(priv, r.sealedName)).name)}</strong>.`;
+else if (what === 'name2code') answer = `<strong>${esc(label)}</strong>’s code name is <strong>${esc(r.codename)}</strong>.`;
+else if (what === 'pickCode') answer = `<strong>${esc(label)}</strong> picked <strong>${esc(r.codename)}</strong>.`;
+else answer = `<strong>${esc(label)}</strong> picked <strong>${esc((await openWith(priv, r.sealedName)).name)}</strong>.`;
+$('lookupOut').innerHTML = `<div class="card gift"><p>${answer}</p><div class="row"><button class="btn ghost" data-act="hide-lookup">Hide</button></div></div>`;
+refresh();
+} catch(e){ sayOrg(e.message, true); }
+});
+}
+if (act === 'hide-lookup') $('lookupOut').innerHTML = '';
+if (act === 'pw-reset'){
+const name = $('pwn').value; if (!name) return sayOrg('Choose whose password to reset.', true);
+let pw = $('pwv').value.trim();
+if (pw && pw.length < 6) return sayOrg('Make the new password at least 6 characters.', true);
+return busy(btn, async () => {
+let priv; try { priv = await adminPriv($('pwp').value); } catch(e){ return sayOrg('Wrong organizer passphrase.', true); }
+try {
+const { escrow } = await api('getEscrow', { slug: slug(name) }, true);
+const data = await openWith(priv, escrow);
+if (!pw){ const W = S.config && S.config.words === 'english' ? ['tinsel','cocoa','snowman','reindeer','holly','candle','mitten','cookie','sleigh','garland','pinecone','ribbon','jingle','frosty','ginger','starlight'] : ['parol','bibingka','puto','ube','mangga','noche','buena','kalamansi','polvoron','pastillas','ensaymada','lechon','tsokolate','sampaguita','kasoy','suman'];
+const r = crypto.getRandomValues(new Uint32Array(3)); pw = W[r[0] % W.length] + '-' + W[r[1] % W.length] + '-' + (10 + r[2] % 90); }
+await api('setLock', { slug: slug(name), lock: await lockWith(pw, data), escrow }, true);
+$('pwOut').innerHTML = `<div class="card gift"><p>${esc(name)}’s new password is</p><p class="big">${esc(pw)}</p><p class="hint">Send it to them privately. It disappears when you leave this page.</p></div>`;
+$('pwv').value = '';
+await refresh();
+} catch(e){ sayOrg(e.message, true); }
+});
+}
+if (act === 'unmask'){
+if ($('uc').value.trim().toUpperCase() !== 'SHOW NAMES') return sayOrg('Type SHOW NAMES to confirm.', true);
+return busy(btn, async () => {
+let priv; try { priv = await adminPriv($('up').value); } catch(e){ return sayOrg('Wrong organizer passphrase.', true); }
+let all; try { all = await api('unmaskAll', {}, true); } catch(e){ return sayOrg(e.message, true); }
+const real = {};
+for (const [id, e] of Object.entries(all.pool)){ try { real[id] = (await openWith(priv, e.sealedName)).name; } catch(_){ real[id] = '(unreadable)'; } }
+const rows = Object.entries(all.pool).map(([id,e]) => { const r = all.pairs ? all.pairs[id] : null;
+return `<tr><td>${esc(real[id])}</td>${codes() ? `<td>${esc(e.codename)}</td>` : ''}<td>${r ? esc(real[r]) : '—'}</td></tr>`; }).join('');
+$('unmaskOut').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Name</th>${codes() ? '<th>Code name</th>' : ''}<th>Picked</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="row"><button class="btn ghost" data-act="hide-unmask">Hide</button></div>`;
+refresh();
+});
+}
+if (act === 'hide-unmask') $('unmaskOut').innerHTML = '';
+if (act === 'new-season'){
+    if (!confirm('Clear this year’s sign-ups, code names and picks? This can’t be undone.')) return;
+    return run(() => api('newSeason', {}, true));
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const act = b.dataset.act;
+  if (act === 'go-join'){ S.view = 'join'; S.joinFresh = true; renderPanel(); return; }
+  if (act === 'go-unlock'){ S.view = 'unlock'; renderPanel(); return; }
+  if (act === 'home'){ S.view = 'home'; renderPanel(); return; }
+  if (act === 'join') return doJoin(b);
+  if (act === 'unlock') return doUnlock(b);
+  if (act === 'save-wish') return saveWish(b);
+if (act === 'rm-img'){ S.wishImgs = (S.wishImgs || []).filter((_, i) => i !== Number(b.dataset.i)); S.imgsDirty = true; renderThumbs(); if (S.view === 'me') say('Tap “Save wish list” to keep this change.'); return; }
+if (act === 'zoom-img') return zoomImage((S.pickImgs || [])[Number(b.dataset.i)]);
+if (act === 'reveal') return reveal(b);
+if (act === 'reveal-name') return revealName(b);
+if (act === 'sound'){ FX.toggle(); soundLabel(); return; }
+if (act === 'theme'){ toggleTheme(); return; }
+if (act === 'signout'){ S.session = null; S.letter = null; S.letterSig = ''; S.revealed = false; S.santa = null; S.view = 'home'; renderPanel(); return; }
+if (act === 'toggle-org'){
+    S.orgOpen = !S.orgOpen; $('orgBody').classList.toggle('hidden', !S.orgOpen); b.setAttribute('aria-expanded', String(S.orgOpen));
+    if (S.orgOpen){
+      try { S.adminKey = S.adminKey || sessionStorage.getItem('mmAdmin'); } catch(_){}
+      S.orgSig = ''; S.orgNote = null; renderOrgForms();
+if (S.adminKey) refresh();
+    }
+    return;
+  }
+  orgAction(act, b);
+});
+document.addEventListener('paste', e => { if (e.target.id === 'wl') pasteWithLinks(e); });
+// Live preview of the wish list, with links, while typing.
+document.addEventListener('input', e => { if (e.target.id === 'wl' && $('wlPreview')) $('wlPreview').innerHTML = /https?:\/\//.test(e.target.value) ? linkify(e.target.value) : ''; });
+document.addEventListener('change', e => { if (e.target.id === 'wlFile') addImages(e.target); });
+// Joining: when someone picks their name, fill in the starter wish list the organizer pasted, if any.
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'nm' || S.view !== 'join' || !$('wl')) return;
+  const ta = $('wl'), name = e.target.value;
+  if (ta.value.trim() && ta.value !== S.lastStarter) return; // never overwrite what they typed
+  let text = null;
+  if (name){ try { text = (await api('starter', { slug: slug(name) })).text; } catch(_){} }
+  if ($('nm').value !== name) return;
+  ta.value = text || ''; S.lastStarter = ta.value;
+  $('starterNote').classList.toggle('hidden', !text);
+  ta.dispatchEvent(new Event('input', { bubbles: true }));
+});
+document.addEventListener('change', e => {
+if (e.target.id === 'lkWhat' || e.target.id === 'lkBy') lkSync();
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+  const btn = e.target.closest('.card')?.querySelector('.btn[data-act]'); if (btn) btn.click();
+});
+
+refresh();
+})();
+</script>
+</body>
+</html>

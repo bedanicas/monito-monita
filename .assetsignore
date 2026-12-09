@@ -1,0 +1,15 @@
+.assetsignore
+.gitignore
+.git
+.github
+.wrangler
+.dev.vars
+.dev.vars.example
+lib
+src
+node_modules
+package.json
+package-lock.json
+wrangler.jsonc
+README.md
+LICENSE
